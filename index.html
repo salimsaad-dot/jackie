@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jackie · Nails, lashes &amp; the heels to match</title>
+  <meta name="description" content="Book nails and lashes in a free time slot, then shop heels, slippers, bags and clothes. Bookings and orders straight to WhatsApp." />
+
+  <!-- Link preview assumes the repo will be salimsaad-dot/jackie (change these 2 URLs if the repo name differs) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jackie · Nails, lashes &amp; the heels to match" />
+  <meta property="og:description" content="Book your nails or lashes in a free slot, then shop heels, bags and more. All on WhatsApp." />
+  <meta property="og:url" content="https://salimsaad-dot.github.io/jackie/" />
+  <meta property="og:image" content="https://salimsaad-dot.github.io/jackie/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#fdf7f3" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23c0182f'/><text x='47' y='72' font-size='66' text-anchor='middle' fill='%23fdf7f3' font-family='Georgia,serif'>j</text><circle cx='72' cy='66' r='6' fill='%23fdf7f3'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/booking.js"></script>
+  <script type="module" src="js/shop.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Jackie",
+    "description": "Nails and lashes by appointment, plus heels, slippers, bags and clothes.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Accra", "addressCountry": "GH" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <p class="preview-strip">
+    <b>Preview</b> with sample prices, hours and items.
+    <a href="owner.html">See Jackie's private page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </p>
+
+  <header class="header" id="header">
+    <div class="wrap header-in">
+      <a href="#top" class="brand" aria-label="Jackie, home">jackie<i>.</i></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#services">Nails &amp; lashes</a>
+        <a href="#shop">Shop</a>
+        <a href="#find">Find us</a>
+        <a href="#book" class="btn btn-sm nav-book">Book a time</a>
+      </nav>
+      <button class="bag-btn" id="bagBtn" type="button" aria-label="Open your bag, 0 items">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-word">Bag</span>
+        <span class="bag-count" id="bagCount" hidden>0</span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <h1>Nails, lashes <span>&amp; the heels to match.</span></h1>
+          <p class="lead">Pick a free time for your nails or lashes and it's yours. Nobody else can book it. Then shop heels, slippers, bags and clothes, and send your order on WhatsApp.</p>
+          <div class="hero-cta">
+            <a href="#book" class="btn">Book a time</a>
+            <a href="#shop" class="btn btn-line">Shop the drop</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <!-- TODO: Pexels stock for the pitch; swap for Jackie's own work -->
+          <figure class="hero-main"><img src="images/nails-red.jpg" alt="Long glossy red nails" width="1000" height="1250" fetchpriority="high" /></figure>
+          <figure class="hero-side"><img src="images/heels-burgundy.jpg" alt="Wine patent heels" width="1000" height="1778" /></figure>
+          <a class="next-free" id="nextFree" href="#book" hidden>
+            <span class="dot" aria-hidden="true"></span>
+            <span><small>Next free time</small><b id="nextFreeWhen"></b></span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Nails &amp; lashes</h2>
+          <p class="sub">Sample prices for the preview. Tap <b>Book</b> on any service to see its free times.</p>
+        </div>
+        <div class="services">
+          <article class="service reveal">
+            <div class="service-photos">
+              <figure><img class="fade-img" src="images/nails-nude.jpg" alt="Nude almond nails with glitter" loading="lazy" /></figure>
+              <figure><img class="fade-img" src="images/nail-art.jpg" alt="Nail art with little red hearts" loading="lazy" /></figure>
+            </div>
+            <h3>Nails</h3>
+            <ul class="menu" id="nailsMenu"></ul>
+            <p class="add-ons" id="addOns"></p>
+          </article>
+          <article class="service reveal">
+            <div class="service-photos">
+              <figure><img class="fade-img" src="images/lashes.jpg" alt="Lash extensions being applied" loading="lazy" /></figure>
+              <figure><img class="fade-img" src="images/lashes-look.jpg" alt="Soft glam with full lashes" loading="lazy" /></figure>
+            </div>
+            <h3>Lashes</h3>
+            <ul class="menu" id="lashesMenu"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOOKING ===== -->
+    <section class="section section-blush" id="book">
+      <div class="wrap book">
+        <div class="book-copy">
+          <h2>Book a time</h2>
+          <ol class="book-steps">
+            <li><b>You only see free times.</b> Pick a service and a day, and the open times show up.</li>
+            <li><b>Once it's booked, it's gone.</b> The moment you book 2 pm, nobody else can pick 2 pm. No double bookings.</li>
+            <li><b>Jackie confirms on WhatsApp.</b> Send your booking in one tap, and she replies to confirm.</li>
+          </ol>
+        </div>
+
+        <div class="book-card">
+          <form class="book-form" id="bookForm" novalidate>
+            <div class="f">
+              <label for="service">Service</label>
+              <select id="service" name="service"></select>
+            </div>
+            <div class="f">
+              <label for="date">Day</label>
+              <input type="date" id="date" name="date" />
+            </div>
+            <div class="f" id="timeField">
+              <span class="label" id="timeLabel">Time</span>
+              <p class="slot-hint" id="slotHint" aria-live="polite"></p>
+              <div class="slot-grid" id="slots" role="radiogroup" aria-labelledby="timeLabel"></div>
+            </div>
+            <div class="f-row">
+              <div class="f">
+                <label for="name">Your name</label>
+                <input id="name" name="name" autocomplete="name" maxlength="60" />
+              </div>
+              <div class="f">
+                <label for="phone">WhatsApp number</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="024 123 4567" />
+              </div>
+            </div>
+            <div class="f">
+              <label for="notes">Anything Jackie should know? <span class="optional">(optional)</span></label>
+              <textarea id="notes" name="notes" rows="2" maxlength="300" placeholder="Shape, length, colour, a photo you'll send…"></textarea>
+            </div>
+            <p class="err" id="err" role="alert"></p>
+            <button class="btn btn-block" type="submit">Book this time</button>
+          </form>
+
+          <div class="booked" id="booked" tabindex="-1" hidden>
+            <span class="booked-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            <h3>It's yours</h3>
+            <p class="booked-what" id="bookedWhat"></p>
+            <p class="booked-small">That time is now taken on the website. Send it to Jackie on WhatsApp so she can confirm.</p>
+            <div class="booked-actions">
+              <button type="button" class="btn btn-wa btn-block" id="sendWa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send to Jackie on WhatsApp</button>
+              <div class="wa-sent" id="waSent" hidden>
+                <p class="wa-label">Your message</p>
+                <p class="wa-bubble" id="waText"></p>
+              </div>
+              <a class="btn btn-line btn-block" href="owner.html">See it on Jackie's page (preview)</a>
+              <button type="button" class="link" id="bookAgain">Book something else</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SHOP ===== -->
+    <section class="section shop" id="shop" aria-labelledby="shopTitle">
+      <div class="wrap">
+        <div class="section-head shop-head">
+          <h2 id="shopTitle">The shop</h2>
+          <p class="sub">Heels, slippers, bags and clothes. Add to your bag and order on WhatsApp. <span id="shopCount" class="muted"></span></p>
+        </div>
+        <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+        <div class="grid" id="grid" aria-live="polite">
+          <p class="loading">Loading items…</p>
+        </div>
+        <p class="load-err" id="loadErr" hidden>Couldn't load the items. Check your internet and <button type="button" id="retry">try again</button>.</p>
+      </div>
+    </section>
+
+    <!-- ===== HOW SHOP ORDERS WORK ===== -->
+    <section class="section section-ink" id="how">
+      <div class="wrap">
+        <h2>How shop orders work</h2>
+        <ol class="steps">
+          <li><b>Pick your size</b><span>Check the photos, choose your size or colour and add it to your bag.</span></li>
+          <li><b>Send on WhatsApp</b><span>Your bag becomes one tidy message to Jackie. Just tap send.</span></li>
+          <li><b>Pay, then receive</b><span>Jackie confirms your total and how to pay. Then it's delivered or ready to pick up.</span></li>
+        </ol>
+        <div class="facts">
+          <p><b>Delivery</b> in Accra. The fee depends on your area; you'll know before you pay.</p>
+          <p><b>Pick up</b> works too. Choose it in your bag and Jackie sends the location.</p>
+          <p><b>Pre-order</b> items are on their way: a deposit reserves yours.</p>
+          <p><b>Not sure about a size?</b> <a data-wa="Hello Jackie! I have a question about a size." href="#" target="_blank" rel="noopener" id="askWa">Ask on WhatsApp</a> before you order.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FIND US ===== -->
+    <section class="section" id="find">
+      <div class="wrap find">
+        <div>
+          <h2>Find Jackie</h2>
+          <p class="lead">New sets, fresh nails and new stock go up on Snapchat and TikTok first. Bookings and orders come straight to WhatsApp.</p>
+          <p class="muted">Jackie sends the location when she confirms your booking.</p>
+        </div>
+        <div class="socials">
+          <a class="social" data-wa target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span><b>WhatsApp</b><small>Bookings, orders, questions</small></span></a>
+          <a class="social" data-social="snapchat" target="_blank" rel="noopener"><i class="fa-brands fa-snapchat" aria-hidden="true"></i><span><b>Snapchat</b><small>New sets and stock</small></span></a>
+          <a class="social" data-social="tiktok" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span><b>TikTok</b><small>Nail and lash videos</small></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <a href="#top" class="brand brand-light">jackie<i>.</i></a>
+      <p>Nails · Lashes · Heels · Bags · Clothes</p>
+      <p class="footer-small">© <span id="year">2026</span> Jackie · Website by <a href="mailto:salimsaad135@gmail.com">Salim Saad</a></p>
+    </div>
+  </footer>
+
+  <button class="float-bag" id="floatBag" type="button" hidden>View bag · <span id="floatTotal"></span></button>
+  <a class="wa-float" data-wa target="_blank" rel="noopener" aria-label="Chat with Jackie on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+
+  <!-- Item sheet -->
+  <dialog class="sheet" id="productSheet" aria-labelledby="pName">
+    <form method="dialog" class="sheet-in" id="productForm">
+      <button class="x" value="close" aria-label="Close" formnovalidate>×</button>
+      <div class="p-photo">
+        <img id="pImg" src="" alt="">
+        <div class="thumbs" id="pThumbs"></div>
+      </div>
+      <div class="p-body">
+        <p class="p-cat" id="pCat"></p>
+        <h3 id="pName"></h3>
+        <p class="p-meta"><span class="pre-badge" id="pPre" hidden>Pre-order</span></p>
+        <p class="p-desc" id="pDesc"></p>
+        <fieldset class="opt" id="pSizes"><legend>Size</legend><div class="pills" id="pSizeList"></div></fieldset>
+        <fieldset class="opt" id="pChoices"><legend id="pChoiceTitle">Colour</legend><div class="pills" id="pChoiceList"></div></fieldset>
+        <div class="p-buy" id="pBuy">
+          <div class="qty" aria-label="Quantity">
+            <button type="button" data-q="-1" aria-label="One less">−</button>
+            <output id="pQty">1</output>
+            <button type="button" data-q="1" aria-label="One more">+</button>
+          </div>
+          <button class="btn grow" type="button" id="pAdd"><span id="pAddLabel">Add to bag</span> · <span id="pTotal"></span></button>
+        </div>
+        <p class="pre-note muted small" id="pPreNote" hidden>Pre-order: pay a deposit to reserve it. Jackie tells you when it arrives.</p>
+        <div class="p-sold" id="pSold" hidden>
+          <p><b>Sold out.</b> Want it when it's back? Ask Jackie.</p>
+          <a class="btn btn-wa" id="pAskWa" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask about a restock</a>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Bag -->
+  <dialog class="drawer" id="bag" aria-labelledby="bagTitle">
+    <div class="drawer-in">
+      <div class="drawer-head">
+        <h3 id="bagTitle">Your bag</h3>
+        <button class="x" type="button" id="bagClose" aria-label="Close bag">×</button>
+      </div>
+      <div class="bag-empty" id="bagEmpty">
+        <p>Your bag is empty.</p>
+        <button class="btn btn-line" type="button" id="bagShop">Start shopping</button>
+      </div>
+      <ul class="bag-list" id="bagList"></ul>
+      <form class="checkout" id="checkout" novalidate>
+        <div class="sum"><span>Items</span><b id="bagTotal"></b></div>
+        <p class="muted small">Jackie confirms the delivery fee and how to pay on WhatsApp. Pre-orders need a deposit.</p>
+        <fieldset class="seg">
+          <legend>How do you want it?</legend>
+          <label><input type="radio" name="how" value="Delivery" checked> Delivery</label>
+          <label><input type="radio" name="how" value="Pick up"> Pick up</label>
+        </fieldset>
+        <label class="field">Your name<input id="cName" name="cName" autocomplete="name" maxlength="60"></label>
+        <div class="collapse is-open" id="areaField"><div class="collapse-in">
+          <label class="field">Delivery area and landmark<input id="cArea" name="cArea" maxlength="120" placeholder="e.g. Madina, near the Zongo junction"></label>
+        </div></div>
+        <label class="field">Note (optional)<textarea id="cNote" name="cNote" rows="2" maxlength="300"></textarea></label>
+        <p class="err" id="cErr" role="alert"></p>
+        <button class="btn btn-wa" type="submit"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send order on WhatsApp</button>
+      </form>
+      <div class="sent" id="sent" hidden>
+        <p><b>WhatsApp has opened with your order.</b> Tap send there, and Jackie will reply to confirm.</p>
+        <div class="sent-actions">
+          <button class="btn" type="button" id="clearBag">Done, empty my bag</button>
+          <button class="btn btn-line" type="button" id="keepBag">Keep my bag</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

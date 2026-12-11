@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>My page · Jackie</title>
+  <meta name="theme-color" content="#fdf7f3" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23c0182f'/><text x='47' y='72' font-size='66' text-anchor='middle' fill='%23fdf7f3' font-family='Georgia,serif'>j</text><circle cx='72' cy='66' r='6' fill='%23fdf7f3'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/owner.css" />
+  <script type="module" src="js/owner.js"></script>
+</head>
+<body class="owner-page">
+  <!-- PREVIEW: Jackie's private page. Going live it needs her own login (Firebase), like Lee's and Sterling's Wave. -->
+  <p class="preview-strip">
+    <b>Preview</b> of Jackie's private page. Changes stay on this phone only.
+    <button type="button" id="reset">Reset the preview</button>
+  </p>
+
+  <header class="header scrolled">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html">jackie<i>.</i></a>
+      <a class="view-site" href="index.html">View my website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <main class="wrap owner">
+    <nav class="otabs" aria-label="Sections">
+      <button type="button" data-view="bookings" aria-current="page">Bookings <span class="ocount" id="bookCount" hidden></span></button>
+      <button type="button" data-view="stock">My stock</button>
+      <button type="button" data-view="orders">Orders <span class="ocount" id="newCount" hidden></span></button>
+    </nav>
+
+    <!-- ===== BOOKINGS ===== -->
+    <section id="bookingsView">
+      <section class="upcoming" aria-labelledby="upTitle">
+        <div class="up-head">
+          <h2 id="upTitle">Coming up</h2>
+          <div class="seg-toggle" role="group" aria-label="Show">
+            <button type="button" id="upWait" aria-pressed="true">To confirm</button>
+            <button type="button" id="upAll" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <ul class="up-list" id="upList"></ul>
+        <button type="button" class="link up-more" id="upMore" hidden>Show more</button>
+      </section>
+
+      <div class="owner-head">
+        <h1 id="dayTitle">Today</h1>
+        <div class="day-nav">
+          <button type="button" class="icon-btn" id="prev" aria-label="Previous day"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+          <label class="sr-only" for="day">Pick a day</label>
+          <input type="date" id="day" />
+          <button type="button" class="icon-btn" id="next" aria-label="Next day"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <p class="owner-count" id="bCount" aria-live="polite"></p>
+      <div class="owner-tools">
+        <button type="button" class="btn btn-sm" id="addWalk"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Add walk-in</button>
+        <p class="owner-legend"><span><i aria-hidden="true"></i> Dashed with a dot: not confirmed yet. Tap it to confirm on WhatsApp.</span> <span>Tap an empty spot to add a walk-in.</span></p>
+      </div>
+      <div class="board" id="board"></div>
+      <section class="detail" id="detail" tabindex="-1" hidden aria-live="polite"></section>
+    </section>
+
+    <!-- ===== MY STOCK ===== -->
+    <section id="stockView" hidden>
+      <div class="owner-head">
+        <div>
+          <h1>My stock</h1>
+          <p class="muted" id="stats"></p>
+        </div>
+        <button class="btn" type="button" id="addBtn">+ Add item</button>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Show"></div>
+      <ul class="plist" id="plist" aria-live="polite"><li class="muted">Loading…</li></ul>
+    </section>
+
+    <!-- ===== ORDERS ===== -->
+    <section id="ordersView" hidden>
+      <div class="owner-head">
+        <div>
+          <h1>Orders</h1>
+          <p class="muted" id="ostats"></p>
+        </div>
+        <button class="btn btn-line" type="button" id="orefresh">↻ Refresh</button>
+      </div>
+      <p class="muted small onote-top">Preview: orders sent from this phone show here. Once the site is live, every customer's order shows here.</p>
+      <div class="chips" id="ochips" role="tablist" aria-label="Show orders"></div>
+      <ul class="olist" id="olist" aria-live="polite"><li class="muted">Loading…</li></ul>
+    </section>
+  </main>
+
+  <!-- Add / edit an item -->
+  <dialog class="editor" id="editor" aria-labelledby="edTitle">
+    <form id="edForm" novalidate>
+      <div class="drawer-head ed-head">
+        <h2 id="edTitle">Add item</h2>
+        <button class="x" type="button" id="edClose" aria-label="Close without saving">×</button>
+      </div>
+      <div class="ed-body">
+        <div class="photo-pick">
+          <div class="photo-grid" id="edPhotos"></div>
+          <label class="photo-btn" id="photoBtn">
+            <input type="file" id="edFile" accept="image/*" multiple>
+            <span id="photoLabel">📷 Add photos (up to 4)</span>
+          </label>
+          <p class="muted small" id="photoMsg">The first photo is the cover.</p>
+        </div>
+        <label class="field">Item name<input id="edName" maxlength="80" placeholder="e.g. Nude block heels"></label>
+        <label class="field">Category<select id="edCat"></select></label>
+        <label class="field">Description (optional)<textarea id="edDesc" rows="3" maxlength="600" placeholder="Heel height, material, fit"></textarea></label>
+
+        <fieldset class="group">
+          <legend>Sizes and prices</legend>
+          <p class="muted small">One row per size. Tick "Out" when a size sells out. Bags and one-size items: write "One size".</p>
+          <div id="edOptions"></div>
+          <button class="link-btn" type="button" id="addOption">+ Add another size</button>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Colours (optional)</legend>
+          <p class="muted small">Same price for each. Customers pick one.</p>
+          <div class="choice-row">
+            <label class="field">Called<input id="edChoiceTitle" maxlength="20" placeholder="Colour"></label>
+          </div>
+          <div class="tags" id="edChoices"></div>
+          <div class="add-choice">
+            <input id="edChoiceInput" maxlength="30" placeholder="e.g. Black" aria-label="New colour">
+            <button class="btn btn-line" type="button" id="addChoice">Add</button>
+          </div>
+        </fieldset>
+
+        <label class="switch"><input type="checkbox" id="edPre"><span></span> Pre-order (on its way, customers reserve it)</label>
+        <label class="switch"><input type="checkbox" id="edSold"><span></span> Sold out (all sizes)</label>
+        <label class="switch"><input type="checkbox" id="edHidden"><span></span> Hide from the shop</label>
+        <p class="err" id="edErr" role="alert"></p>
+      </div>
+      <div class="ed-foot">
+        <button class="link-btn danger" type="button" id="edDelete" hidden>Delete</button>
+        <button class="btn grow" type="submit" id="edSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
